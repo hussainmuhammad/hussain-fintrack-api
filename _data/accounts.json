@@ -1,0 +1,30 @@
+[
+  {
+    "total": 1000,
+    "_id": "5f1a8f95adea9a28b086ef42",
+    "type": "Cash",
+    "name": "Cash",
+    "user": "5f421e47013cbe085ceebd9b"
+  },
+  {
+    "total": 9000,
+    "_id": "5f1a8fa4adea9a28b086ef44",
+    "type": "Saving Account",
+    "name": "Savings",
+    "user": "5f421e47013cbe085ceebd9b"
+  },
+  {
+    "total": 650,
+    "_id": "5f2d0926e490e50808f3f78e",
+    "type": "Credit Card",
+    "name": "Bank Card",
+    "user": "5f421e47013cbe085ceebd9b"
+  },
+  {
+    "total": 155000,
+    "_id": "5f3241fb4d1e3e09d04813c0",
+    "type": "Investment",
+    "name": "Stocks",
+    "user": "5f421e47013cbe085ceebd9b"
+  }
+]

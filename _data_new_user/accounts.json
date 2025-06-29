@@ -1,0 +1,22 @@
+[
+  {
+    "type": "creditcard",
+    "name": "Card",
+    "total": 0
+  },
+  {
+    "type": "cash",
+    "name": "Cash",
+    "total": 0
+  },
+  {
+    "type": "savingaccount",
+    "name": "Savings",
+    "total": 0
+  },
+  {
+    "type": "investment",
+    "name": "Stocks",
+    "total": 0
+  }
+]
