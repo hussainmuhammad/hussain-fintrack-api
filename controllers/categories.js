@@ -147,7 +147,7 @@ exports.deleteCategory = async (req, res) => {
     // await user.save();
 
     const category = await Category.findById(req.params.categoryId);
-    category.remove();
+    category.deleteOne();
 
     res.status(201).json({ msg: 'Category was removed' });
   } catch (err) {
