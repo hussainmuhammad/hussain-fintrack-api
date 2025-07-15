@@ -5,7 +5,9 @@ function getMongoURI(database) {
 }
 
 const config = {
+
   mongoURI: getMongoURI(isDevelopment ? 'test' : 'production'),
+
 };
 
 module.exports = config;
