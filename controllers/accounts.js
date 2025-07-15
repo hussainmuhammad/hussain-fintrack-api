@@ -142,7 +142,7 @@ exports.deleteAccount = async (req, res) => {
     // await user.save();
 
     const account = await Account.findById(req.params.accountId);
-    account.remove();
+    account.deleteOne();
 
     res.status(201).json({ id });
   } catch (err) {

@@ -1,7 +1,6 @@
 const { validationResult } = require('express-validator');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const config = require('config');
 
 const User = require('../models/User');
 const seedData = require('../seedData');
@@ -36,7 +35,7 @@ exports.postUser = async (req, res) => {
     };
     jwt.sign(
       payload,
-      config.get('jwtSecret'),
+    process.env.JWT_SECRET,
       // { expiresIn: 3600000000 },
       (err, token) => {
         if (err) throw err;

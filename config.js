@@ -6,7 +6,6 @@ function getMongoURI(database) {
 
 const config = {
   mongoURI: getMongoURI(isDevelopment ? "test" : "production"),
-  jwtSecret: process.env.JWT_SECRET,
 };
 
 module.exports = config;

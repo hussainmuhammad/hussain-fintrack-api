@@ -280,7 +280,7 @@ exports.deleteRecord = async (req, res) => {
     // if (indexOfRecord !== -1) user.records.splice(indexOfRecord, 1);
     // await user.save();
 
-    await Record.findByIdAndRemove(req.params.recordId, {
+    await Record.findByIdAndDelete(req.params.recordId, {
       useFindAndModify: false,
     });
 
