@@ -1,9 +1,8 @@
 require('dotenv').config();
 const express = require('express');
-// const morgan = require('morgan');
 const mongoSanitize = require('express-mongo-sanitize');
 const helmet = require('helmet');
-const xssClean = require('xss-clean');
+const xssProtection = require('./middleware/xss');
 const rateLimit = require('express-rate-limit');
 const hpp = require('hpp');
 const cors = require('cors');
@@ -30,20 +29,23 @@ app.use((req, res, next) => {
   next();
 });
 
-// app.use(morgan('dev'));
-
-// security
+// Security middlewares
 app.use(mongoSanitize());
 app.use(helmet());
-// Enable CORS
 app.use(cors());
-app.use(xssClean());
+
+// XSS protection
+app.use(xssProtection);
 const limiter = rateLimit({
   windowMs: 1 * 60 * 1000, // 1min
   max: 100,
 });
 app.use(limiter);
 app.use(hpp());
+
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'OK', timestamp: new Date().toISOString() });
+});
 
 app.use('/users', userRoutes);
 app.use('/auth', authRoutes);
