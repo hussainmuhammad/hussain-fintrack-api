@@ -14,10 +14,10 @@ function getMongoURI(database) {
   }
 }
 
-const isDevelopment = process.env.NODE_ENV === 'development';
-
 const config = {
-  mongoURI: getMongoURI(isDevelopment ? 'test' : 'production'),
+  mongoURI: getMongoURI(
+    process.env.NODE_ENV === 'development' ? 'test' : 'production'
+  ),
 };
 
 module.exports = config;
