@@ -1,20 +1,25 @@
 services:
-  app:
+  api:
     build: .
     env_file: .env
     environment:
       NODE_ENV: development
-    depends_on:
-      - mongodb
+      DOCKER_COMPOSE: true
+      MONGODB_HOST: mongodb
     ports:
       - '5001:5000'
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      - mongodb
 
   mongodb:
     image: mongo:latest
     ports:
-      - '27018:27017'
+      - '27017:27017'
     volumes:
       - mongodb_data:/data/db
 
 volumes:
-  mongodb_data: {}
+  mongodb_data:
