@@ -9,14 +9,18 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hayk77/money-manager-api.git"
+    "url": "git+https://github.com/DeveloperMastery/money-manager-api.git"
   },
   "author": "Hayk Simonyan",
   "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/hayk77/money-manager-api/issues"
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=9.0.0"
   },
-  "homepage": "https://github.com/hayk77/money-manager-api#readme",
+  "bugs": {
+    "url": "https://github.com/DeveloperMastery/money-manager-api/issues"
+  },
+  "homepage": "https://github.com/DeveloperMastery/money-manager-api#readme",
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "config": "^3.3.1",
@@ -28,9 +32,9 @@
     "express-validator": "^6.5.0",
     "helmet": "^4.1.1",
     "hpp": "^0.2.3",
-    "jsonwebtoken": "^8.5.1",
+    "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.16.1",
-    "xss-clean": "^0.1.1"
+    "xss": "^1.0.15"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
