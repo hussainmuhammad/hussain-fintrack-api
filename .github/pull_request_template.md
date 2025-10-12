@@ -1,5 +1,5 @@
 #### GitHub Actions
-[SCRUM-XXX](https://github.com/DeveloperMastery/fintrack/issues/XXX)
+https://github.com/DeveloperMastery/fintrack/issues/XX
 
 #### Related PRs
 - none
