@@ -149,7 +149,7 @@ curl http://localhost:5001/health
 ```bash
 # Build and test manually
 docker build -t fintrack-api .
-docker run -d --name test-api -p 8080:5000 --env NODE_ENV=production --env MONGODB_URI=your_uri fintrack-api
+docker run -d --name test-api -p 8080:5000 --env NODE_ENV=production --env MONGODB_URI=your_uri money-manager-api
 curl http://localhost:8080/health
 docker stop test-api && docker rm test-api
 ```
