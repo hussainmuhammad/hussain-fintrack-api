@@ -1,5 +1,5 @@
-#### JIRA
-[SCRUM-XXX](https://dev-mastery.atlassian.net/browse/SCRUM-XXX)
+#### GitHub Projects
+https://github.com/DeveloperMastery/fintrack/issues/XX
 
 #### Related PRs
 - none

@@ -1,6 +1,6 @@
-# Money Manager API
+# FinTrack API
 
-A Node.js/Express REST API for the Money Manager application.
+A Node.js/Express REST API for the FinTrack personal finance management application.
 
 ## Features
 
@@ -22,8 +22,8 @@ A Node.js/Express REST API for the Money Manager application.
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/DeveloperMastery/money-manager-api
-cd money-manager-api
+git clone https://github.com/DeveloperMastery/fintrack-api
+cd fintrack-api
 ```
 
 2. Install dependencies:
@@ -148,7 +148,7 @@ curl http://localhost:5001/health
 
 ```bash
 # Build and test manually
-docker build -t money-manager-api .
+docker build -t fintrack-api .
 docker run -d --name test-api -p 8080:5000 --env NODE_ENV=production --env MONGODB_URI=your_uri money-manager-api
 curl http://localhost:8080/health
 docker stop test-api && docker rm test-api

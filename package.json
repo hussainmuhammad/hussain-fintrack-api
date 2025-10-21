@@ -1,7 +1,7 @@
 {
-  "name": "money-manager-api",
+  "name": "fintrack-api",
   "version": "1.0.0",
-  "description": "",
+  "description": "FinTrack - Personal Finance Management API",
   "main": "server.js",
   "scripts": {
     "start": "node server",
@@ -9,18 +9,18 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/DeveloperMastery/money-manager-api.git"
+    "url": "git+https://github.com/DeveloperMastery/fintrack-api.git"
   },
-  "author": "Hayk Simonyan",
+  "author": "Dev Mastery",
   "license": "MIT",
   "engines": {
     "node": ">=20.0.0",
     "npm": ">=9.0.0"
   },
   "bugs": {
-    "url": "https://github.com/DeveloperMastery/money-manager-api/issues"
+    "url": "https://github.com/DeveloperMastery/fintrack-api/issues"
   },
-  "homepage": "https://github.com/DeveloperMastery/money-manager-api#readme",
+  "homepage": "https://github.com/DeveloperMastery/fintrack-api#readme",
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "config": "^3.3.1",
