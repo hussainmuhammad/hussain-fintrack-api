@@ -1,6 +1,7 @@
 const { validationResult } = require('express-validator');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const admin = require('../configs/firebase');
 
 const User = require('../models/User');
 
@@ -125,5 +126,41 @@ exports.putPassword = async (req, res) => {
   } catch (err) {
     console.log(err);
     res.status(500).send('Server error');
+  }
+};
+
+exports.postGoogleAuth = async (req, res) => {
+  const { idToken } = req.body;
+  try {
+    const decodedToken = await admin.auth().verifyIdToken(idToken);
+    const { uid, email, name } = decodedToken;
+
+    let user = await User.findOne({
+      $or: [{ firebaseUid: uid }, { email: email }],
+    });
+
+    if (!user) {
+      user = new User({
+        email,
+        name,
+        firebaseUid: uid,
+      });
+      await user.save();
+    } else if (!user.firebaseUid) {
+      user.firebaseUid = uid;
+      await user.save();
+    }
+    const payload = {
+      user: {
+        id: user.id,
+      },
+    };
+    jwt.sign(payload, process.env.JWT_SECRET, (err, token) => {
+      if (err) throw err;
+      res.status(200).json({ token });
+    });
+  } catch (err) {
+    console.log(err);
+    res.status(401).json({ errors: [{ msg: 'Invalid token' }] });
   }
 };

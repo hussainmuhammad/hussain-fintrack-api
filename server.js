@@ -7,7 +7,7 @@ const rateLimit = require('express-rate-limit');
 const hpp = require('hpp');
 const cors = require('cors');
 
-const connectDB = require('./config/db');
+const connectDB = require('./configs/db');
 const userRoutes = require('./routes/users');
 const authRoutes = require('./routes/auth');
 const accountRoutes = require('./routes/accounts');

@@ -8,6 +8,8 @@ node_modules/
 .env.production
 .env.test
 
+configs/serviceAccountKey.json
+
 # System files
 **.DS_Store
 .DS_Store
