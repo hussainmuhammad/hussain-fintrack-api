@@ -30,6 +30,9 @@ exports.postAuth = async (req, res) => {
     if (!user) {
       return res.status(400).json({ errors: [{ msg: 'Invalid credentials' }] });
     }
+    if (!user.password) {
+      return res.status(400).json({ errors: [{ msg: 'Please sign in with Google' }] });
+    }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
@@ -106,6 +109,9 @@ exports.putPassword = async (req, res) => {
     if (!user) {
       return res.status(404).json({ msg: 'User with that id does not exist' });
     }
+    if (!user.password) {
+      return res.status(400).json({ errors: [{ msg: 'Password not set. Please set a password first.' }] });
+    }
 
     const isMatch = await bcrypt.compare(req.body.oldPassword, user.password);
     if (!isMatch) {
@@ -115,7 +121,7 @@ exports.putPassword = async (req, res) => {
     }
 
     const salt = await bcrypt.genSalt(10);
-    newPassword = await bcrypt.hash(req.body.password, salt);
+    const newPassword = await bcrypt.hash(req.body.password, salt);
     await User.findOneAndUpdate(
       { _id: req.user.id },
       { password: newPassword },
@@ -131,6 +137,10 @@ exports.putPassword = async (req, res) => {
 
 exports.postGoogleAuth = async (req, res) => {
   const { idToken } = req.body;
+  if (!idToken || typeof idToken !== 'string') {
+    return res.status(400).json({ errors: [{ msg: 'Invalid request' }] });
+  }
+
   try {
     const decodedToken = await admin.auth().verifyIdToken(idToken);
     const { uid, email, name } = decodedToken;

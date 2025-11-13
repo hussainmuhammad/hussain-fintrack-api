@@ -31,7 +31,20 @@ app.use((req, res, next) => {
 
 // Security middlewares
 app.use(mongoSanitize());
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginOpenerPolicy: false,
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        imgSrc: ["'self'", "data:", "https:"],
+        connectSrc: ["'self'", "https://*.googleapis.com", "https://*.firebase.com"],
+      },
+    },
+  })
+);
 app.use(cors());
 
 // XSS protection
@@ -53,5 +66,5 @@ app.use('/accounts', accountRoutes);
 app.use('/categories', categoryRoutes);
 app.use('/records', recordRoutes);
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
