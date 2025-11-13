@@ -6,6 +6,7 @@ const {
   postAuth,
   putEmail,
   putPassword,
+  postGoogleAuth,
 } = require('../controllers/auth');
 const auth = require('../middleware/auth');
 
@@ -46,5 +47,7 @@ router.put(
   ],
   putPassword
 );
+
+router.post('/google', postGoogleAuth);
 
 module.exports = router;

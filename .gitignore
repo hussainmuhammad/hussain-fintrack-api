@@ -8,6 +8,11 @@ node_modules/
 .env.production
 .env.test
 
+# Ignore Firebase service account keys
+configs/serviceAccountKey.json
+*firebase-adminsdk*.json
+firebase-adminsdk*.json
+
 # System files
 **.DS_Store
 .DS_Store
